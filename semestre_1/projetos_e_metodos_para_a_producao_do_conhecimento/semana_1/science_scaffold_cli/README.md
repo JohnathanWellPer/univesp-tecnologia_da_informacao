@@ -1,103 +1,166 @@
 <div align="center">
   <h1>Science Scaffold CLI</h1>
   <p>
-    <em>Automated ABNT Research Project Generator | UNIVESP - INT100</em><br>
-    <em>Gerador Automatizado de Projeto de Pesquisa ABNT | UNIVESP - INT100</em>
+    <em>Automated Technical &amp; Academic Proposal Generator — Applied Methodology (UNIVESP · INT100)</em><br>
+    <em>Gerador CLI de Escopo e Projetos Técnicos/Acadêmicos — Metodologia Aplicada (UNIVESP · INT100)</em>
   </p>
-
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://www.markdownguide.org/"><img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-  <img src="https://img.shields.io/badge/Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Terminal" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> Project developed as the practical basis for the "Projects and Methods for Knowledge Production" course (INT100) at UNIVESP. The academic objective was to understand the transition from common sense to scientific knowledge and to grasp the rigorous structure required for academic research (ABNT NBR 15287). To bring this epistemology into the software engineering realm, these methodological rules were translated into a Backend Command-Line Interface (CLI) assistant capable of guiding and validating a researcher's thought process.
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Eliminate blank-page friction and formatting errors when structuring technical/research proposals. | Turn **UNIVESP · INT100** scientific methodology into an interactive CLI with infinitive-verb validation. | Generates clean structured Markdown (`projeto_esboco.md`) ready for documentation workflows. |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Grounded in **UNIVESP · INT100** (Projects and Methods), Science Scaffold CLI automates structured project scoping via an interactive interview that enforces **actionable infinitive-verb objectives** and outputs clean Markdown.
 
-A Python CLI application that acts as an interactive academic wizard. The script conducts a step-by-step interview with the user to extract the core components of a research proposal (Theme, Problem, Objectives, Methodology). It evaluates the input in real-time and dynamically generates a fully structured, Markdown-formatted research scaffold ready for expansion.
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `scaffold.py` | Interactive interview, verb validator, and Markdown generator | `validate_verb, run_interview, generate_markdown` |
+| `projeto_esboco.md` | Generated structured proposal artifact | `Markdown output` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-1. **Epistemological Validation:** The system utilizes a predefined array of scientifically accepted infinitive verbs. It intercepts the user's input during the "Specific Objectives" phase, splitting strings to validate the leading action verb. It actively blocks inappropriate phrasing and provides educational feedback.
-2. **Automated Documentation (I/O):** Bypasses the "blank page syndrome" by utilizing Python's native `os` and file handling capabilities to autonomously construct and save a `.md` file containing correct semantic headings and a Gantt Chart for the project timeline.
-3. **Continuous Terminal Loops:** Implements robust `while` loops for data collection, ensuring that users can input an arbitrary number of specific objectives and safely exit the flow via controlled conditional breaks.
+```mermaid
+flowchart LR
+    CLI["run_interview()"] --> Val["validate_verb()"]
+    Val --> Gen["generate_markdown()"]
+    Gen --> Out[("projeto_esboco.md")]
+```
 
-<br/>
+</details>
+
+## Operational Flow
+
+```mermaid
+flowchart TD
+    Ask["Prompt Title, Problem, Objective"] --> Verb{"Ends with ar/er/ir?"}
+    Verb -- No --> Warn["Re-prompt infinitive verb"]
+    Verb -- Yes --> Write["Write projeto_esboco.md"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `validate_verb(text)` | Objective string | Checks Portuguese infinitive ending (`ar/er/ir`) | Re-prompts until valid |
+| `run_interview()` | Interactive stdin | Collects title, theme, problem, justification, objectives | Prevents incomplete sections |
+| `generate_markdown(data)` | Validated dictionary | Exports structured `.md` file | UTF-8 safe output |
 
 ## How to Run (Local Deploy)
 
-1. Clone this repository or download the files.
-2. Open your terminal or command prompt.
-3. Navigate to the folder containing the script.
-4. Execute the command: `python scaffold.py`
-5. Answer the prompts and check the newly generated `projeto_esboco.md` file in the same directory.
+```powershell
+python scaffold.py
+```
 
-<br/>
-<hr/>
-<br/>
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
+
+```text
+Interactive CLI writes projeto_esboco.md with validated objective verbs and structured sections.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Pure Python `stdlib`. Natural evolution includes `--non-interactive` JSON input and BibTeX citation formatting.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Projeto desenvolvido como base prática da disciplina de Projetos e Métodos para a Produção do Conhecimento (INT100) da UNIVESP. O objetivo acadêmico foi compreender a transição do senso comum para o conhecimento científico e dominar a estrutura rigorosa exigida para a pesquisa acadêmica (ABNT NBR 15287). Para trazer essa epistemologia para o reino da engenharia de software, essas regras metodológicas foram traduzidas em um assistente de Linha de Comando (CLI) capaz de guiar e validar o raciocínio de um pesquisador.
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Eliminar bloqueio de página em branco e falhas estruturais ao redigir anteprojetos técnicos. | Transformar metodologia (**UNIVESP · INT100**) em CLI interativa com validação de verbos no infinitivo. | Gera documento Markdown estruturado (`projeto_esboco.md`) pronto para versionamento. |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Apoiado em **UNIVESP · INT100** (Projetos e Métodos), o Science Scaffold CLI automatiza a estruturação de propostas via entrevista interativa que valida **objetivos com verbos no infinitivo** e exporta Markdown padronizado.
 
-Um aplicativo CLI em Python que atua como um assistente acadêmico interativo. O script conduz uma entrevista passo a passo com o usuário para extrair os componentes centrais de uma proposta de pesquisa (Tema, Problema, Objetivos, Metodologia). Ele avalia a entrada de dados em tempo real e gera dinamicamente um esqueleto de pesquisa (scaffold) em Markdown, totalmente estruturado e pronto para expansão.
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `scaffold.py` | Entrevista interativa, validador de verbos e gerador Markdown | `validate_verb, run_interview, generate_markdown` |
+| `projeto_esboco.md` | Documento de proposta gerado pela CLI | `Saída Markdown` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-1. **Validação Epistemológica:** O sistema utiliza um array predefinido de verbos no infinitivo cientificamente aceitos. Ele intercepta a entrada do usuário durante a fase de "Objetivos Específicos", dividindo as strings para validar o verbo de ação inicial. A aplicação bloqueia ativamente frases inadequadas e fornece feedback educacional em tempo real.
-2. **Documentação Automatizada (I/O):** Evita a "síndrome da página em branco" utilizando as capacidades nativas de manipulação de arquivos e do módulo `os` do Python para construir e salvar autonomamente um arquivo `.md` contendo os cabeçalhos semânticos corretos e um Gráfico de Gantt para o cronograma do projeto.
-3. **Loops Contínuos de Terminal:** Implementa loops `while` robustos para a coleta de dados, garantindo que os usuários possam inserir um número arbitrário de objetivos específicos e sair com segurança do fluxo através de interrupções condicionais controladas.
+```mermaid
+flowchart LR
+    CLI["run_interview()"] --> Val["validate_verb()"]
+    Val --> Gen["generate_markdown()"]
+    Gen --> Out[("projeto_esboco.md")]
+```
 
-<br/>
+</details>
+
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    Ask["Solicitar Título, Problema, Objetivo"] --> Verb{"Termina em ar/er/ir?"}
+    Verb -- Não --> Warn["Solicitar verbo no infinitivo"]
+    Verb -- Sim --> Write["Gravar projeto_esboco.md"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `validate_verb(text)` | Texto do objetivo | Valida terminação no infinitivo (`ar/er/ir`) | Solicita correção até validar |
+| `run_interview()` | Entrada interativa | Coleta título, tema, problema, justificativa e objetivos | Evita seções incompletas |
+| `generate_markdown(data)` | Dicionário validado | Exporta arquivo `.md` estruturado | Saída segura em UTF-8 |
 
 ## Como Executar (Deploy Local)
 
-1. Faça o clone deste repositório ou o download dos arquivos.
-2. Abra seu terminal ou prompt de comando.
-3. Navegue até a pasta que contém o script.
-4. Execute o comando: `python scaffold.py`
-5. Responda aos prompts e verifique o arquivo `projeto_esboco.md` recém-gerado no mesmo diretório.
+```powershell
+python scaffold.py
+```
+
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+CLI interativa gera projeto_esboco.md com objetivos validados no infinitivo e seções estruturadas.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Python puro (`stdlib`). Evoluções naturais incluem modo `--non-interactive` via JSON e formatação de referências.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

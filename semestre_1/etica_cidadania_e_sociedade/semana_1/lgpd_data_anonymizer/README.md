@@ -1,105 +1,177 @@
 <div align="center">
   <h1>LGPD Data Anonymizer</h1>
   <p>
-    <em>Corporate Ethics & Privacy Compliance Script | UNIVESP - SOC100</em><br>
-    <em>Script de Conformidade Ética e Privacidade | UNIVESP - SOC100</em>
+    <em>Deterministic PII Masking Pipeline for CSV Exports — Applied Ethics &amp; Privacy (UNIVESP · SOC100)</em><br>
+    <em>Pipeline Determinístico de Mascaramento de PII em CSV — Ética e Privacidade Aplicadas (UNIVESP · SOC100)</em>
   </p>
-
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-  <img src="https://img.shields.io/badge/Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Terminal" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> Project developed as the practical basis for the "Ethics, Citizenship, and Society" course (SOC100) at UNIVESP. The academic objective was to differentiate Internal Ethics (individual character) from Moral Duty (heteronomy and social rules imposed for collective well-being). To elevate this philosophical study to the IT market reality, the concepts of Kantian moral duty and altruism were translated into a backend Python script designed to enforce Data Privacy (LGPD / GDPR).
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Prevent raw CPF, email, and salary leaks when sharing CSV datasets for testing or analytics. | Translate **UNIVESP · SOC100** data ethics &amp; LGPD principles into deterministic masking rules. | Pure Python `csv` streaming script producing `clientes_anonimizados.csv` without altering source data. |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Rather than treating **UNIVESP · SOC100** as abstract legislation, this tool solves a practical data-handling risk: **sanitizing sensitive PII columns in CSV exports before sharing**. It reads `clientes_base.csv` in streaming mode and writes masked records to a separate file.
 
-A Command-Line Interface (CLI) Python tool designed for data engineering and HR/Compliance sectors. The script reads a raw, sensitive database (`clientes_base.csv`), applies non-reversible masking algorithms to Personally Identifiable Information (PII), and generates a secure file ready for corporate sharing (`clientes_anonimizados.csv`).
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `anonymizer.py` | CSV reader/writer and deterministic PII masking functions | `mask_cpf, mask_email, mask_salary, process_database` |
+| `clientes_base.csv` | Sample raw dataset with synthetic CPF, email, and salary columns | `CSV input` |
+| `clientes_anonimizados.csv` | Generated sanitized output safe for downstream use | `CSV output` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-1. **Heteronomy & Legal Compliance:** The script codifies social laws (LGPD) into automated actions, stripping sensitive identifiers (CPF, Email, Salary) to protect third-party dignity and avoid corporate liabilities.
-2. **Native Standard Libraries:** Built strictly with Python's native `csv` and `os` modules. No external dependencies (like Pandas) were used, ensuring extreme portability and immediate execution in any zero-setup environment.
-3. **Data Immutability:** The algorithm relies on defensive data handling. It never overwrites the original file; instead, it parses memory nodes row by row and writes to a completely new output file, preserving the integrity of the raw data.
-4. **Conditional Masking:** Applies specific string-slicing logic depending on the data type (e.g., preserving domain providers in emails while scrambling usernames, or slicing the first and last digits of a national ID).
+```mermaid
+flowchart LR
+    In[("clientes_base.csv")] --> Proc["process_database()"]
+    Proc --> CPF["mask_cpf()"]
+    Proc --> Mail["mask_email()"]
+    Proc --> Sal["mask_salary()"]
+    CPF & Mail & Sal --> Out[("clientes_anonimizados.csv")]
+```
 
-<br/>
+</details>
+
+## Operational Flow
+
+```mermaid
+flowchart TD
+    Start["Read CSV Row"] --> Check{"Valid CPF / Email?"}
+    Check -- Yes --> Mask["Mask middle digits & local-part; bracket salary"]
+    Check -- No --> Safe["Fallback safe placeholder"]
+    Mask & Safe --> Write["Write row to clientes_anonimizados.csv"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `mask_cpf(cpf)` | String containing digits | Keeps edge digits, masks middle | Non-destructive fallback on malformed CPF |
+| `mask_email(email)` | Contains `@` separator | Masks local-part preserving domain | Returns masked placeholder if invalid |
+| `mask_salary(val)` | Numeric salary string | Buckets into privacy salary band | Prevents exact compensation inference |
+| `process_database()` | Readable input CSV | Writes new sanitized CSV file | Never overwrites `clientes_base.csv` |
 
 ## How to Run (Local Deploy)
 
-1. Clone this repository or download the files.
-2. Open your terminal or command prompt.
-3. Navigate to the folder containing the script.
-4. Execute the command: `python anonymizer.py`
-5. Check the newly generated `clientes_anonimizados.csv` file.
+```powershell
+python anonymizer.py
+```
 
-<br/>
-<hr/>
-<br/>
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
+
+```text
+Input: clientes_base.csv -> Output: clientes_anonimizados.csv
+CPF, email, and salary columns masked without altering raw file.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Uses Python's built-in `csv` module with zero external dependencies. Natural evolution includes CLI flags (`argparse`) for custom input/output paths and `unittest` coverage.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Projeto desenvolvido como base prática da disciplina de Ética, Cidadania e Sociedade (SOC100) da UNIVESP. O objetivo acadêmico foi diferenciar a Ética Interna (caráter individual) do Dever Moral (heteronomia e regras sociais impostas para o bem-estar coletivo). Para elevar esse estudo filosófico à realidade do mercado de TI, os conceitos de dever moral kantiano e altruísmo foram traduzidos para um script back-end em Python projetado para impor a Privacidade de Dados (LGPD).
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Evitar vazamento de CPF, e-mail e salário ao compartilhar planilhas CSV para testes ou análise. | Converter princípios de ética e LGPD (**UNIVESP · SOC100**) em regras determinísticas de anonimização. | Script Python usando apenas `csv` padrão gerando `clientes_anonimizados.csv` sem alterar a base original. |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Em vez de tratar **UNIVESP · SOC100** como legislação abstrata, esta ferramenta resolve um risco prático de engenharia: **sanitizar colunas sensíveis (PII) em CSVs antes de compartilhamento**. O script lê `clientes_base.csv` e grava uma cópia mascarada sem tocar no arquivo original.
 
-Uma ferramenta de Linha de Comando (CLI) em Python projetada para engenharia de dados e setores de Compliance/RH. O script lê um banco de dados bruto e sensível (`clientes_base.csv`), aplica algoritmos de mascaramento irreversíveis em Informações de Identificação Pessoal (PII) e gera um arquivo seguro, pronto para compartilhamento corporativo (`clientes_anonimizados.csv`).
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `anonymizer.py` | Leitura/escrita CSV e funções determinísticas de mascaramento | `mask_cpf, mask_email, mask_salary, process_database` |
+| `clientes_base.csv` | Base de entrada sintética com CPF, e-mail e salário | `Entrada CSV` |
+| `clientes_anonimizados.csv` | Arquivo sanitizado gerado para compartilhamento seguro | `Saída CSV` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-1. **Heteronomia e Conformidade Legal:** O script codifica leis sociais (LGPD) em ações automatizadas, removendo identificadores sensíveis (CPF, E-mail, Salário) para proteger a dignidade de terceiros e evitar passivos corporativos.
-2. **Bibliotecas Nativas:** Construído estritamente com os módulos nativos `csv` e `os` do Python. Nenhuma dependência externa (como Pandas) foi utilizada, garantindo extrema portabilidade e execução imediata em qualquer ambiente sem necessidade de instalação de pacotes.
-3. **Imutabilidade de Dados:** O algoritmo baseia-se no manuseio defensivo de dados. Ele nunca sobrescreve o arquivo original; em vez disso, analisa os nós em memória linha por linha e escreve em um arquivo de saída completamente novo, preservando a integridade dos dados brutos.
-4. **Mascaramento Condicional:** Aplica fatiamento de strings (slicing) específico dependendo do tipo de dado (ex: preserva provedores de domínio em e-mails enquanto oculta o nome do usuário, ou substitui os primeiros e últimos dígitos do CPF por asteriscos).
+```mermaid
+flowchart LR
+    In[("clientes_base.csv")] --> Proc["process_database()"]
+    Proc --> CPF["mask_cpf()"]
+    Proc --> Mail["mask_email()"]
+    Proc --> Sal["mask_salary()"]
+    CPF & Mail & Sal --> Out[("clientes_anonimizados.csv")]
+```
 
-<br/>
+</details>
+
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    Start["Ler linha CSV"] --> Check{"CPF / E-mail válidos?"}
+    Check -- Sim --> Mask["Mascarar dígitos centrais, usuário e faixa salarial"]
+    Check -- Não --> Safe["Aplicar fallback seguro"]
+    Mask & Safe --> Write["Gravar em clientes_anonimizados.csv"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `mask_cpf(cpf)` | String com dígitos | Preserva pontas e mascara miolo | Fallback seguro em CPF malformado |
+| `mask_email(email)` | Contém separador `@` | Mascara usuário mantendo domínio | Retorna marcador seguro se inválido |
+| `mask_salary(val)` | Valor numérico | Agrupa em faixa salarial | Impede inferência exata de renda |
+| `process_database()` | CSV de entrada legível | Gera novo CSV anonimizado | Nunca sobrescreve `clientes_base.csv` |
 
 ## Como Executar (Deploy Local)
 
-1. Faça o clone deste repositório ou o download dos arquivos.
-2. Abra seu terminal ou prompt de comando.
-3. Navegue até a pasta que contém o script.
-4. Execute o comando: `python anonymizer.py`
-5. Verifique o arquivo recém-gerado `clientes_anonimizados.csv`.
+```powershell
+python anonymizer.py
+```
+
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+Entrada: clientes_base.csv -> Saída: clientes_anonimizados.csv
+Colunas de CPF, e-mail e salário mascaradas sem alterar a base original.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Usa apenas o módulo nativo `csv` do Python. Evoluções naturais incluem flags CLI (`argparse`) para caminhos dinâmicos e suíte `unittest`.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

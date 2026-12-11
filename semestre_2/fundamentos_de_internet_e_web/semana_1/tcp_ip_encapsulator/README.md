@@ -1,102 +1,165 @@
 <div align="center">
   <h1>TCP/IP Encapsulator</h1>
   <p>
-    <em>Network Communication Simulator | UNIVESP - COM130</em><br>
-    <em>Simulador de Comunicação de Redes | UNIVESP - COM130</em>
+    <em>Multi-Layer Packet Encapsulation &amp; Demultiplexing Simulator — Applied Networking (UNIVESP · COM130)</em><br>
+    <em>Simulador de Encapsulamento e Desmultiplexagem TCP/IP — Redes Aplicadas (UNIVESP · COM130)</em>
   </p>
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/Windows%20Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Windows Terminal" />
-  <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell" />
-  <img src="https://img.shields.io/badge/Antigravity_(agy)-012456?style=for-the-badge&logo=powershell&logoColor=white" alt="Antigravity" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> This project bridges the gap between theoretical networking models and practical software engineering. Instead of abstractly studying the OSI or TCP/IP reference models, this application provides a programmatic visualization of how data travels across a network. It demonstrates the complete lifecycle of a packet, from data generation at the Application layer to binary transmission and receiver-side demultiplexing.
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Make invisible TCP/IP header wrapping and unwrapping concrete for network troubleshooting. | Apply **UNIVESP · COM130** 4-layer TCP/IP model (`HTTP -> TCP -> IP -> Frame`) in Python. | Interactive CLI tracing exact header addition on send and reverse stripping on receive. |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Turning **UNIVESP · COM130** (Internet & Web Fundamentals) into an interactive engineering visualizer, TCP/IP Encapsulator simulates **how an application payload travels down the sender stack and gets unwrapped in reverse order at the destination**.
 
-The "TCP/IP Encapsulator" is a Python-based Command Line Interface (CLI) that simulates the data transmission process between two network hosts. By inputting a message and a destination IP address, the user can observe the real-time encapsulation of headers (TCP, IP, MAC) as the data moves down the network stack, and its subsequent demultiplexing upon arrival.
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `simulator.py` | Layer printer and progressive encapsulation/decapsulation loop | `print_layer, main` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-1. **Multi-Layer Encapsulation:** The script mimics the TCP/IP architectural model by progressively appending specific headers to the payload. The data is formatted as an HTTP payload, wrapped into a TCP segment, encapsulated into an IP datagram, and finally enclosed in a Network Access frame.
-2. **Reverse Demultiplexing:** Upon simulated network transmission, the algorithm reverses the process, sequentially stripping the Frame, IP, and TCP headers to deliver the raw, uncorrupted message to the target application layer.
+```mermaid
+flowchart LR
+    Payload["User Payload"] --> Down["Encapsulate: HTTP -> TCP -> IP -> Frame"]
+    Down --> Wire["Simulated Link"]
+    Wire --> Up["Decapsulate: Frame -> IP -> TCP -> HTTP"]
+```
 
-<br/>
+</details>
+
+## Operational Flow
+
+```mermaid
+flowchart TD
+    In["Enter Message"] --> L4["Add HTTP Header"]
+    L4 --> L3["Add TCP Ports & Seq"]
+    L3 --> L2["Add IPv4 Src/Dst"]
+    L2 --> L1["Add Ethernet MAC + FCS"]
+    L1 --> Rev["Reverse unwrap at destination"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `print_layer(name, data)` | Layer label and payload | Formats step-by-step stack trace | Preserves readable packet hierarchy |
+| `main()` | Non-empty message input | Executes full down/up stack traversal | Guarantees symmetric header removal |
 
 ## How to Run (Local Deploy)
 
-1. Open Windows Terminal or PowerShell.
-2. Clone this repository to your local environment.
-3. Navigate to the `tcp_ip_encapsulator` directory.
-4. Execute the script by running `python simulator.py`.
-5. Enter a custom message and a destination IP address when prompted to watch the simulation.
+```powershell
+python simulator.py
+```
 
-<br/>
-<hr/>
-<br/>
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
+
+```text
+Prints progressive HTTP/TCP/IP/Ethernet encapsulation and symmetric reverse decapsulation.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Pure Python `stdlib`. Natural evolution includes unit tests verifying payload integrity after round-trip traversal.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Este projeto preenche a lacuna entre modelos teóricos de redes e a engenharia de software prática. Em vez de estudar abstratamente os modelos de referência OSI ou TCP/IP, esta aplicação fornece uma visualização programática de como os dados viajam através de uma rede. O script demonstra o ciclo de vida completo de um pacote, desde a geração de dados na camada de Aplicação até a transmissão binária e a desmultiplexagem no lado do receptor.
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Tornar visível o encapsulamento de cabeçalhos TCP/IP para diagnóstico de redes. | Aplicar o modelo TCP/IP em 4 camadas (**UNIVESP · COM130**: `HTTP -> TCP -> IP -> Frame`) em Python. | CLI interativa exibindo adição progressiva no envio e remoção reversa na recepção. |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Transformando **UNIVESP · COM130** (Fundamentos de Internet e Web) em visualizador prático, o TCP/IP Encapsulator simula **como uma carga de aplicação desce a pilha no transmissor e tem seus cabeçalhos removidos na ordem inversa no destino**.
 
-O "TCP/IP Encapsulator" é uma Interface de Linha de Comando (CLI) em Python que simula o processo de transmissão de dados entre dois hosts de rede. Ao inserir uma mensagem e um endereço IP de destino, o usuário pode observar em tempo real o encapsulamento de cabeçalhos (TCP, IP, MAC) à medida que os dados descem pela pilha de rede, e sua subsequente desmultiplexagem na chegada.
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `simulator.py` | Impressão por camada e ciclo progressivo de encapsulamento/desencapsulamento | `print_layer, main` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-1. **Encapsulamento em Múltiplas Camadas:** O script imita o modelo arquitetural TCP/IP anexando progressivamente cabeçalhos específicos ao payload. Os dados são formatados como um payload HTTP, envolvidos em um segmento TCP, encapsulados em um datagrama IP e, finalmente, empacotados em um quadro de Acesso à Rede (Frame).
-2. **Desmultiplexagem Reversa:** Após a transmissão simulada na rede, o algoritmo reverte o processo, removendo sequencialmente os cabeçalhos de Quadro (Frame), IP e TCP para entregar a mensagem bruta e não corrompida à camada de aplicação de destino.
+```mermaid
+flowchart LR
+    Payload["Dados do Usuário"] --> Down["Encapsular: HTTP -> TCP -> IP -> Frame"]
+    Down --> Wire["Meio Físico Simulado"]
+    Wire --> Up["Desencapsular: Frame -> IP -> TCP -> HTTP"]
+```
 
-<br/>
+</details>
+
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    In["Inserir Mensagem"] --> L4["Adicionar Cabeçalho HTTP"]
+    L4 --> L3["Adicionar Portas TCP e Seq"]
+    L3 --> L2["Adicionar IPv4 Origem/Destino"]
+    L2 --> L1["Adicionar Quadro MAC + FCS"]
+    L1 --> Rev["Remoção reversa no destino"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `print_layer(name, data)` | Nome da camada e carga | Formata rastro passo a passo | Mantém hierarquia legível do pacote |
+| `main()` | Mensagem não vazia | Executa descida e subida completas na pilha | Garante remoção simétrica de cabeçalhos |
 
 ## Como Executar (Deploy Local)
 
-1. Abra o Windows Terminal ou o PowerShell.
-2. Faça o clone deste repositório para o seu ambiente local.
-3. Navegue até o diretório `tcp_ip_encapsulator`.
-4. Execute o script rodando `python simulator.py`.
-5. Insira uma mensagem customizada e um endereço IP de destino quando solicitado para assistir à simulação.
+```powershell
+python simulator.py
+```
+
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+Exibe encapsulamento progressivo HTTP/TCP/IP/Ethernet e desencapsulamento simétrico reverso.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Python puro (`stdlib`). Pode evoluir com testes `unittest` validando integridade do payload no ciclo completo.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

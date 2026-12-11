@@ -1,113 +1,84 @@
 <div align="center">
-  <h1>Hello, World! I'm Johnathan Pereira</h1>
+  <h1>Bachelor of Information Technology</h1>
   <p>
-    <em>Bachelor of Information Technology (UNIVESP)</em><br>
-    <em>Bacharelado em Tecnologia da Informação (UNIVESP)</em>
+    <em>Applied Engineering Lab — Turning UNIVESP Coursework into Verifiable Software | 2025–2028</em><br>
+    <em>Laboratório de Engenharia Aplicada — Transformando Disciplinas da UNIVESP em Software Verificável | 2025–2028</em>
   </p>
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Terminal" />
-</div>
-
-<br/>
-<hr/>
-<br/>
-
-<div align="center">
-  <h2>My Site<br>Meu Site</h2>
-  <a href="https://johnathanpereira.com.br" target="_blank">
-    <img src="https://img.shields.io/badge/Website-johnathanpereira.com.br-FFFFFF?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Personal Website">
-  </a>
-</div>
-
-<br/>
-
-<div align="center">
-  <h2>Featured Repositories<br>Repositórios em Destaque</h2>
-  <a href="https://github.com/JohnathanWellPer">
-    <img src="https://img.shields.io/badge/Main_Profile-Overview-D3D3D3?style=for-the-badge&logo=github&logoColor=black" alt="Main Profile">
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/JohnathanWellPer/etec-desenvolvimento_de_sistemas">
-    <img src="https://img.shields.io/badge/ETEC-Systems_Development_Technician-B30000?style=for-the-badge&logo=github&logoColor=white" alt="ETEC Portfolio">
-  </a>
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-<div align="center">
-  <h2>Profile</h2>
-</div>
+## Engineering Snapshot
 
-**Academic Curriculum (UNIVESP):**
+| 01 / Applied Philosophy | 02 / Technical Scope | 03 / Quality &amp; Verification |
+| :--- | :--- | :--- |
+| Rather than storing abstract homework, every weekly topic anchors a practical tool solving a real operational problem. | `9` implemented projects across OOP, PII/LGPD anonymization, L1 troubleshooting, TCP/IP simulation, NLP readability, and Web APIs. | Local CLI/`unittest` verification, clean Git history, and bilingual documentation synced with [johnathanpereira.com.br](https://johnathanpereira.com.br/). |
 
-- **Semester 1:** Ethics, Citizenship and Society | English (LET100) | Reading and Text Production | Basic Mathematics | Computational Thinking | Projects and Methods for Knowledge Production
-- **Semester 2:** Algorithms and Computer Programming I and II | Calculus I | Internet and Web Fundamentals | Mathematical Foundations for Computing | Introduction to Computing Concepts
-- **Semester 3:** Statistics and Probability | Data Structures | Professional Training in Computing | Innovation Management and Product Development | Object-Oriented Programming | Computer Systems
-- **Semester 4:** Database | Web Development | Infrastructure for Software Systems | Human-Computer Interface | Integrative Project in Computing I
-- **Semester 5:** Machine Learning Applications | Mobile Device Development | Software Engineering | Integrative Project in Computing II | Information Security
-- **Semester 6:** Scalable Computing | Software Management and Quality | Strategic Business Planning | Integrative Project in Computing III | Information Systems
+## Applied Projects Index
 
-<br/>
-<hr/>
-<br/>
+| Project | Operational Problem Solved | Stack | Verification | Code |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lab Equipment Borrower** | Prevent duplicate loans and issuing damaged/maintenance lab assets (`COM230`) | Python, OOP | `6` `unittest` + `--demo` CLI | [Open](./semestre_3/programacao_orientada_a_objetos/semana_1/lab_equipment_borrower) |
+| **TCP/IP Encapsulator** | Visualize header wrapping/unwrapping across TCP/IP layers (`COM130`) | Python, TCP/IP | Interactive CLI | [Open](./semestre_2/fundamentos_de_internet_e_web/semana_1/tcp_ip_encapsulator) |
+| **Diagnostic CLI** | Standardize L1 hardware, network, and OS fault triage (`COM110`) | Python, CLI | Decision-tree CLI | [Open](./semestre_2/algoritmos_e_programacao_de_computadores_1/semana_1/diagnostic_cli) |
+| **LGPD Data Anonymizer** | Mask CPF, email, and salary columns in CSV exports (`SOC100`) | Python, CSV | Streaming CSV pipeline | [Open](./semestre_1/etica_cidadania_e_sociedade/semana_1/lgpd_data_anonymizer) |
+| **Text Democratizer NLP** | Measure Portuguese Flesch readability of dense technical text (`LET110`) | Python, Regex | Flesch PT CLI analyzer | [Open](./semestre_1/leitura_e_producao_de_textos/semana_1/text_democratizer_nlp_readability_analyzer) |
+| **Science Scaffold CLI** | Automate structured Markdown proposal scoping (`INT100`) | Python, Markdown | Infinitive-verb validator | [Open](./semestre_1/projetos_e_metodos_para_a_producao_do_conhecimento/semana_1/science_scaffold_cli) |
+| **Set Analyzer Pro** | Reconcile two lists via Set Theory (`MMB002`) | HTML5, CSS3, JS | ES6 `Set` browser tool | [Open](./semestre_1/matematica_basica/semana_1/set_analyzer_pro) |
+| **MindFlow Problem Solver** | Break down vague tasks into 4 Computational Thinking stages (`COM100`) | HTML5, CSS3, JS | 4-step wizard | [Open](./semestre_1/pensamento_computacional/semana_1/mindflow_problem_solver) |
+| **LexiCore Dictionary** | Look up technical English terms, phonetics, and audio (`LET100`) | HTML5, CSS3, JS | Async `fetch()` REST API | [Open](./semestre_1/ingles_-equivalente_ao_sia001_ingles_academico-/semana_1/lexicore_dictionary) |
+
+> [!NOTE]
+> **Academic Progression:** Currently finishing semester 3 of 6 (`2025–2028`), expanding this repository incrementally as new disciplines unlock.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-<div align="center">
-  <h2>Perfil</h2>
-</div>
+## Resumo de Engenharia
 
-**Matriz Curricular (UNIVESP):**
+| 01 / Filosofia Aplicada | 02 / Escopo Técnico | 03 / Qualidade e Verificação |
+| :--- | :--- | :--- |
+| Em vez de acumular tarefas abstratas, cada tópico semanal serve de base teórica para resolver uma dor operacional real. | `9` projetos implementados cobrindo POO, anonimização LGPD, triagem N1, simulação TCP/IP, legibilidade NLP e APIs Web. | Verificação local via CLI/`unittest`, histórico Git limpo e documentação bilíngue sincronizada com [johnathanpereira.com.br](https://johnathanpereira.com.br/). |
 
-- **Semestre 1:** Ética, Cidadania e Sociedade | Inglês (LET100) | Leitura e Produção de Textos | Matemática Básica | Pensamento Computacional | Projetos e Métodos para Produção do Conhecimento
-- **Semestre 2:** Algoritmos e Programação de Computadores I e II | Cálculo I | Fundamentos de Internet e Web | Fundamentos Matemáticos para Computação | Introdução a Conceitos de Computação
-- **Semestre 3:** Estatística e Probabilidade | Estruturas de Dados | Formação Profissional em Computação | Gestão da Inovação e Desenvolvimento de Produtos | Programação Orientada a Objetos | Sistemas Computacionais
-- **Semestre 4:** Banco de Dados | Desenvolvimento Web | Infraestrutura para Sistemas de Software | Interface Humano-Computador | Projeto Integrador em Computação I
-- **Semestre 5:** Aplicações em Aprendizado de Máquina | Desenvolvimento para Dispositivos Móveis | Engenharia de Software | Projeto Integrador em Computação II | Segurança da Informação
-- **Semestre 6:** Computação Escalável | Gerência e Qualidade de Software | Planejamento Estratégico de Negócios | Projeto Integrador em Computação III | Sistemas de Informação
+## Índice de Projetos Aplicados
+
+| Projeto | Dor Operacional Resolvida | Stack | Verificação | Código |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lab Equipment Borrower** | Impedir empréstimo duplicado e saída de ativos em manutenção/danificados (`COM230`) | Python, POO | `6` `unittest` + CLI `--demo` | [Abrir](./semestre_3/programacao_orientada_a_objetos/semana_1/lab_equipment_borrower) |
+| **TCP/IP Encapsulator** | Visualizar encapsulamento e desmultiplexagem na pilha TCP/IP (`COM130`) | Python, TCP/IP | CLI interativa | [Abrir](./semestre_2/fundamentos_de_internet_e_web/semana_1/tcp_ip_encapsulator) |
+| **Diagnostic CLI** | Padronizar triagem N1 de hardware, rede e SO (`COM110`) | Python, CLI | Árvore determinística | [Abrir](./semestre_2/algoritmos_e_programacao_de_computadores_1/semana_1/diagnostic_cli) |
+| **LGPD Data Anonymizer** | Mascarar CPF, e-mail e salário em exportações CSV (`SOC100`) | Python, CSV | Pipeline streaming CSV | [Abrir](./semestre_1/etica_cidadania_e_sociedade/semana_1/lgpd_data_anonymizer) |
+| **Text Democratizer NLP** | Medir legibilidade Flesch PT de textos técnicos densos (`LET110`) | Python, Regex | Analisador Flesch PT | [Abrir](./semestre_1/leitura_e_producao_de_textos/semana_1/text_democratizer_nlp_readability_analyzer) |
+| **Science Scaffold CLI** | Automatizar escopo estruturado de propostas em Markdown (`INT100`) | Python, Markdown | Validador de verbos | [Abrir](./semestre_1/projetos_e_metodos_para_a_producao_do_conhecimento/semana_1/science_scaffold_cli) |
+| **Set Analyzer Pro** | Conciliar duas listas via Teoria dos Conjuntos (`MMB002`) | HTML5, CSS3, JS | Ferramenta `Set` ES6 | [Abrir](./semestre_1/matematica_basica/semana_1/set_analyzer_pro) |
+| **MindFlow Problem Solver** | Quebrar demandas vagas em 4 pilares de Pensamento Computacional (`COM100`) | HTML5, CSS3, JS | Assistente em 4 etapas | [Abrir](./semestre_1/pensamento_computacional/semana_1/mindflow_problem_solver) |
+| **LexiCore Dictionary** | Consultar vocabulário técnico, fonética e áudio em inglês (`LET100`) | HTML5, CSS3, JS | API REST assíncrona | [Abrir](./semestre_1/ingles_-equivalente_ao_sia001_ingles_academico-/semana_1/lexicore_dictionary) |
+
+> [!NOTE]
+> **Progresso Acadêmico:** Concluindo o 3º semestre de 6 (`2025–2028`), expandindo o repositório gradualmente conforme o avanço das disciplinas.
 
 <br/>
-<hr/>
-<br/>
 
 <div align="center">
-  <h2>GitHub Stats<br>Estatísticas do GitHub</h2>
-  <img src="https://github-readme-stats-mu-two-29.vercel.app/api?username=JohnathanWellPer&show_icons=true&theme=dark&hide_border=true&title_color=0077B5&icon_color=0077B5" alt="GitHub Stats" />
-  <img src="https://github-readme-stats-mu-two-29.vercel.app/api/top-langs/?username=JohnathanWellPer&layout=compact&theme=dark&hide_border=true&title_color=0077B5" alt="Top Languages" />
-</div>
-
-<br/>
-
-<div align="center">
-  <h3>Contact<br>Contato</h3>
-  <a href="https://www.linkedin.com/in/johnathanwellper/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
+  <a href="https://github.com/JohnathanWellPer">
+    <img src="https://img.shields.io/badge/Return_to_GitHub_Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="Return to Profile" />
   </a>
-  <a href="mailto:johnathanwellper@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-  </a>
-  <a href="https://wa.me/5519999871108" target="_blank">
-    <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp">
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

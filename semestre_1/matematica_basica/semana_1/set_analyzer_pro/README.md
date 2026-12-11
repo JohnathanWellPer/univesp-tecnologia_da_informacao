@@ -1,110 +1,169 @@
 <div align="center">
-  <h1>SetAnalyzer Pro</h1>
+  <h1>Set Analyzer Pro</h1>
   <p>
-    <em>Set Theory Data Processor | UNIVESP - MMB002</em><br>
-    <em>Processador de Dados via Teoria dos Conjuntos | UNIVESP - MMB002</em>
+    <em>Interactive Set Theory &amp; Data Reconciliation Tool — Applied Discrete Math (UNIVESP · MMB002)</em><br>
+    <em>Ferramenta Interativa de Teoria dos Conjuntos e Conciliação de Dados (UNIVESP · MMB002)</em>
   </p>
-
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://developer.mozilla.org/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" /></a>
+    <a href="https://developer.mozilla.org/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" /></a>
+    <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> Project developed as the practical basis for the Basic Mathematics course (MMB002) at UNIVESP. The academic objective was the foundational study of Set Theory. To elevate the study level, theoretical concepts (Pertinence, Intersection, Union, Difference) were translated into a real, functional application.
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Reconcile two lists quickly (find overlaps, missing items, or unique records without Excel formulas). | Apply **UNIVESP · MMB002** set operations (`A ∩ B`, `A - B`, `B - A`, `A ∪ B`) using ES6 `Set`. | Instant browser computation with one-click clipboard export (`copyResult`). |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Using **UNIVESP · MMB002** (Basic Mathematics) as its theoretical base, Set Analyzer Pro solves a common operations and data-qa task: **comparing two raw lists (emails, SKUs, IDs)** to isolate intersections, differences, and deduplicated unions.
 
-An autonomous client-side web tool for corporate data analysis. The system parses raw text lists in real-time, highlights mathematical relationships between datasets, and generates sanitized lists ready for clipboard copying.
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `index.html` | Dual list inputs and operation buttons | `UI layout` |
+| `style.css` | Clean responsive dashboard styling | `Visual tokens` |
+| `app.js` | Set parsing, algebraic operations, rendering, and clipboard copy | `getSets, calculateIntersection, calculateDifferenceA, calculateUnion, copyResult` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-The system's intelligence was structured under four logical pillars of software engineering:
+```mermaid
+flowchart LR
+    Inputs["List A & List B"] --> Parse["getSets() -> ES6 Set"]
+    Parse --> Ops["Intersection / Diff A / Diff B / Union"]
+    Ops --> Out["renderResult() & copyResult()"]
+```
 
-1. **Native ES6 Sets:** The JS engine captures raw strings and converts them into native Set objects, instantly eliminating duplication (Idempotence).
-2. **Intersection (A ∩ B):** Implemented via array `filter()` and Set `has()` methods to return elements existing simultaneously in both datasets.
-3. **Difference (A - B / B - A):** Isolates exclusive elements present in one set but completely absent in the other.
-4. **Union (A ∪ B) & Clipboard API:** Leverages the spread operator to merge lists and integrates the native `navigator.clipboard.writeText()` API, allowing users to copy the text with a single click.
+</details>
 
-<br/>
+## Operational Flow
+
+```mermaid
+flowchart TD
+    Raw["Raw comma/newline items"] --> Norm["Trim & deduplicate via Set"]
+    Norm --> Op{"Selected Operation"}
+    Op --> Res["Display count + formatted items"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `getSets()` | Raw text inputs A and B | Normalizes into deduplicated `Set` objects | Ignores blank tokens |
+| `calculateIntersection()` | Two `Set` instances | Returns elements present in both A and B | O(n) membership via `Set.has` |
+| `copyResult()` | Non-empty result output | Copies clean list to clipboard | Prevents manual selection errors |
 
 ## How to Run (Local Deploy)
 
-As a native web application, the system requires no installation of packages, dependencies, databases, or servers.
+```powershell
+start index.html
+```
 
-1. Clone this repository or download the files.
-2. Navigate to the folder and double-click the `index.html` file.
-3. The interface will automatically open in your default web browser, fully ready for interactions and testing.
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
 
-<br/>
-<hr/>
-<br/>
+```text
+Runs offline in any modern browser; supports instant switching across Intersection, A-B, B-A, and Union.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Zero external dependencies. Natural evolution includes CSV file drag-and-drop import.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Projeto desenvolvido como base prática da disciplina de Matemática Básica (MMB002) da UNIVESP. O objetivo acadêmico foi o estudo fundamental da Teoria dos Conjuntos. Para elevar o nível do estudo, os conceitos teóricos (Pertinência, Interseção, União, Diferença) foram materializados na criação de uma aplicação real e funcional.
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Conciliar duas listas rapidamente (interseções, ausências e união sem fórmulas complexas). | Aplicar teoria dos conjuntos (**UNIVESP · MMB002**: `A ∩ B`, `A - B`, `B - A`, `A ∪ B`) via `Set` ES6. | Cálculo instantâneo no navegador com cópia direta para área de transferência (`copyResult`). |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Usando **UNIVESP · MMB002** (Matemática Básica) como base teórica, o Set Analyzer Pro resolve uma dor comum de operação e dados: **comparar duas listas brutas (e-mails, SKUs, IDs)** para extrair interseções, diferenças e união sem duplicidades.
 
-Uma ferramenta autônoma operando no lado do cliente (Client-Side) para análise de dados corporativos. O sistema varre listas de texto bruto em tempo real, destaca as relações matemáticas entre os conjuntos de dados e gera listas higienizadas automaticamente prontas para cópia.
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `index.html` | Entradas duplas de listas e botões de operação | `Layout UI` |
+| `style.css` | Estilização responsiva limpa | `Tokens visuais` |
+| `app.js` | Parsing de conjuntos, operações algébricas e cópia | `getSets, calculateIntersection, calculateDifferenceA, calculateUnion, copyResult` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-A inteligência do sistema foi estruturada sob quatro pilares lógicos de engenharia de software:
+```mermaid
+flowchart LR
+    Inputs["Listas A e B"] --> Parse["getSets() -> Set ES6"]
+    Parse --> Ops["Interseção / Dif A / Dif B / União"]
+    Ops --> Out["renderResult() e copyResult()"]
+```
 
-1. **Objetos Set Nativos (ES6):** O motor JS captura as strings brutas e as converte em objetos Set nativos, eliminando duplicidades instantaneamente (Idempotência).
-2. **Interseção (A ∩ B):** Implementada via os métodos `filter()` e `has()` para retornar elementos que existem simultaneamente em ambos os conjuntos de dados.
-3. **Diferença (A - B / B - A):** Isola elementos exclusivos presentes em um conjunto, mas completamente ausentes no outro.
-4. **União (A ∪ B) e API de Clipboard:** Utiliza o operador spread para fundir as listas e integra a API nativa do navegador (`Clipboard API`), permitindo que o usuário copie o texto com um único clique.
+</details>
 
-<br/>
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    Raw["Itens separados por vírgula/linha"] --> Norm["Normalizar e deduplicar via Set"]
+    Norm --> Op{"Operação escolhida"}
+    Op --> Res["Exibir contagem e itens formatados"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `getSets()` | Textos brutos A e B | Normaliza em objetos `Set` sem duplicatas | Ignora tokens vazios |
+| `calculateIntersection()` | Duas instâncias `Set` | Retorna elementos presentes em A e B | Busca O(n) via `Set.has` |
+| `copyResult()` | Resultado não vazio | Copia lista limpa para o clipboard | Evita erro de seleção manual |
 
 ## Como Executar (Deploy Local)
 
-Por ser uma aplicação web nativa, o sistema não exige instalação de pacotes, dependências, bancos de dados ou servidores.
+```powershell
+start index.html
+```
 
-1. Faça o clone deste repositório ou o download dos arquivos.
-2. Navegue até a pasta e dê um duplo clique no arquivo `index.html`.
-3. A interface abrirá automaticamente no seu navegador web padrão, totalmente pronta para interações e testes.
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+Roda offline em qualquer navegador moderno; alterna instantaneamente entre Interseção, A-B, B-A e União.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Sem dependências externas. Pode evoluir com importação drag-and-drop de arquivos CSV.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

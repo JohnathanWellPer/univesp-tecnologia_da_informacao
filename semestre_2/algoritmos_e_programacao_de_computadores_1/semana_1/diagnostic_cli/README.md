@@ -1,102 +1,165 @@
 <div align="center">
   <h1>Diagnostic CLI</h1>
   <p>
-    <em>Algorithmic Troubleshooting Tool | UNIVESP - COM110</em><br>
-    <em>Ferramenta Algorítmica de Troubleshooting | UNIVESP - COM110</em>
+    <em>Deterministic L1 IT Support Triage Tree — Applied Algorithms (UNIVESP · COM110)</em><br>
+    <em>Árvore Determinística de Triagem de Suporte N1 — Algoritmos Aplicados (UNIVESP · COM110)</em>
   </p>
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/Windows%20Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Windows Terminal" />
-  <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell" />
-  <img src="https://img.shields.io/badge/Antigravity_(agy)-012456?style=for-the-badge&logo=powershell&logoColor=white" alt="Antigravity" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> This project translates foundational computational concepts—specifically algorithms, flowcharts, and decision trees—into practical Python code. Rather than abstractly studying loops and conditional structures, this tool applies sequential execution and `if/else` logic to simulate a real-world IT infrastructure troubleshooting process, demonstrating how theoretical pathways form the backbone of software engineering.
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Standardize L1 hardware, network, and OS fault triage so basic checks are never skipped. | Apply **UNIVESP · COM110** conditional branching and input normalization in Python. | Zero-dependency CLI tested interactively on Windows Terminal / PowerShell. |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Translating **UNIVESP · COM110** (Algorithms & Programming I) into real support operations, Diagnostic CLI implements a **deterministic L1 troubleshooting decision tree** that isolates power, network, and OS symptoms step by step.
 
-The "Diagnostic CLI" is an interactive, terminal-based Python utility designed to guide IT professionals through server and application diagnostics. It prompts the user with specific status checks (e.g., ping responses, web application health) and navigates a predefined decision tree to suggest targeted remediation actions.
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `diagnostic.py` | Step formatter, input normalization, and conditional fault-triage flow | `print_step, main` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-1. **Sequential Execution:** The script processes standard I/O (Input/Output) linearly, collecting initial parameters (like the target system's identifier) before proceeding to diagnostic evaluations.
-2. **Conditional Branching:** The core logic utilizes binary decision paths (`if/else`). Depending on the user's responses to hardware or network status queries, the application dynamically shifts its execution flow to reach the appropriate resolution node.
+```mermaid
+flowchart LR
+    Op["Operator Input"] --> Norm["Lower/Strip Normalization"]
+    Norm --> Tree["main() Decision Tree"]
+    Tree --> Out["print_step() Actionable Check"]
+```
 
-<br/>
+</details>
+
+## Operational Flow
+
+```mermaid
+flowchart TD
+    Start["Start Triage"] --> Power{"Powers on?"}
+    Power -- No --> PwrFix["Check PSU, cable & outlet"]
+    Power -- Yes --> Net{"Network up?"}
+    Net -- No --> NetFix["Check adapter, IP & DNS"]
+    Net -- Yes --> OSFix["Inspect OS & service logs"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `print_step(msg)` | Diagnostic step string | Formats structured triage output | Consistent operator readability |
+| `main()` | Normalized `y`/`n` input | Walks hardware -> network -> OS branches | Safely handles unexpected responses |
 
 ## How to Run (Local Deploy)
 
-1. Open Windows Terminal or PowerShell.
-2. Clone this repository to your local environment.
-3. Navigate to the `diagnostic_cli` directory.
-4. Execute the script by running `python diagnostic.py`.
-5. Follow the interactive prompts, answering with `y` (yes) or `n` (no) to navigate the diagnostic tree.
+```powershell
+python diagnostic.py
+```
 
-<br/>
-<hr/>
-<br/>
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
+
+```text
+Interactive L1 triage tree guiding operator through power, network, and OS checks.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Pure Python `stdlib` script. Natural evolution includes `--json` diagnostic export and `unittest` cases with mocked `stdin`.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Este projeto traduz conceitos computacionais fundamentais — especificamente algoritmos, fluxogramas e árvores de decisão — em código Python prático. Em vez de estudar estruturas condicionais de forma abstrata, esta ferramenta aplica a execução sequencial e a lógica `if/else` para simular um processo real de troubleshooting de infraestrutura de TI, demonstrando como caminhos teóricos formam a espinha dorsal da engenharia de software.
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Padronizar triagem N1 de hardware, rede e SO sem pular checagens básicas. | Aplicar ramificação condicional e normalização de entrada (**UNIVESP · COM110**) em Python. | CLI sem dependências externas validada no Windows Terminal / PowerShell. |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Traduzindo **UNIVESP · COM110** (Algoritmos e Programação I) para a rotina real de suporte, o Diagnostic CLI implementa uma **árvore de decisão determinística para triagem N1**, isolando falhas de energia, rede e sistema operacional passo a passo.
 
-A "Diagnostic CLI" é um utilitário interativo em Python, baseado em terminal, projetado para guiar profissionais de TI através de diagnósticos de servidores e aplicações. A ferramenta solicita verificações de status específicas (ex: respostas de ping, integridade da aplicação web) e navega por uma árvore de decisão predefinida para sugerir ações de correção direcionadas.
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `diagnostic.py` | Formatador de etapas, normalização de entrada e fluxo condicional de triagem | `print_step, main` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-1. **Execução Sequencial:** O script processa a entrada e saída padrão (I/O) de forma linear, coletando parâmetros iniciais (como o identificador do sistema alvo) antes de prosseguir para as avaliações de diagnóstico.
-2. **Ramificação Condicional:** A lógica central utiliza caminhos de decisão binária (`if/else`). Dependendo das respostas do usuário às consultas de status de hardware ou rede, a aplicação altera dinamicamente seu fluxo de execução para alcançar o nó de resolução apropriado.
+```mermaid
+flowchart LR
+    Op["Entrada do Operador"] --> Norm["Normalização strip/lower"]
+    Norm --> Tree["Árvore main()"]
+    Tree --> Out["print_step() Ação Recomendada"]
+```
 
-<br/>
+</details>
+
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    Start["Iniciar Triagem"] --> Power{"Liga?"}
+    Power -- Não --> PwrFix["Checar fonte, cabo e tomada"]
+    Power -- Sim --> Net{"Rede ativa?"}
+    Net -- Não --> NetFix["Checar adaptador, IP e DNS"]
+    Net -- Sim --> OSFix["Inspecionar SO e logs de serviço"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `print_step(msg)` | Texto da etapa | Formata saída estruturada de triagem | Leitura clara para o operador |
+| `main()` | Entrada normalizada `s`/`n` | Percorre ramos hardware -> rede -> SO | Trata entradas inesperadas com segurança |
 
 ## Como Executar (Deploy Local)
 
-1. Abra o Windows Terminal ou o PowerShell.
-2. Faça o clone deste repositório para o seu ambiente local.
-3. Navegue até o diretório `diagnostic_cli`.
-4. Execute o script rodando `python diagnostic.py`.
-5. Siga os prompts interativos, respondendo com `y` (sim) ou `n` (não) para navegar pela árvore de diagnóstico.
+```powershell
+python diagnostic.py
+```
+
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+Árvore interativa de triagem N1 guiando o operador em checagens de energia, rede e SO.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Script em Python puro (`stdlib`). Pode evoluir com exportação `--json` de laudo e testes `unittest` com `stdin` simulado.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>

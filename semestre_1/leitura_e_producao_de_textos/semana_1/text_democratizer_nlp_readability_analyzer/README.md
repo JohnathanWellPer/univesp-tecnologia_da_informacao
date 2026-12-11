@@ -1,101 +1,169 @@
 <div align="center">
-  <h1>Text Democratizer (NLP Readability Analyzer)</h1>
+  <h1>Text Democratizer NLP Readability Analyzer</h1>
   <p>
-    <em>Natural Language Processing for Text Clarity | UNIVESP - LET110</em><br>
-    <em>Processamento de Linguagem Natural para Clareza Textual | UNIVESP - LET110</em>
+    <em>Portuguese Flesch Readability CLI Analyzer — Applied NLP &amp; Clarity Metrics (UNIVESP · LET110)</em><br>
+    <em>Analisador CLI de Legibilidade Flesch em Português — NLP e Clareza Textual (UNIVESP · LET110)</em>
   </p>
-
   <p>
-    <b>Choose your language:</b><br>
-    <b>Escolha seu idioma:</b><br>
+    <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+    <a href="https://git-scm.com/doc"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /></a>
+    <a href="https://docs.github.com/"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://gemini.google.com/"><img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" /></a>
+    <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-00B86B?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Antigravity" /></a>
+    <a href="https://johnathanpereira.com.br/"><img src="https://img.shields.io/badge/Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  </p>
+  <p>
     <a href="#english">English</a> | <a href="#portuguese">Português</a>
   </p>
 </div>
 
-<br/>
-
-<div align="center">
-  <h3>Tech Stack & Tools<br>Tecnologias & Ferramentas</h3>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white" alt="Google Chrome" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black" alt="Notepad++" />
-  <img src="https://img.shields.io/badge/Terminal-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Terminal" />
-</div>
-
-<br/>
-<hr/>
-<br/>
+---
 
 <div id="english"></div>
 
-## Study Context
+## Engineering Snapshot
 
-> Project developed as the practical basis for the "Reading and Text Production" course (LET110) at UNIVESP. The academic objective was to analyze the social function of writing, drawing inspiration from Paulo Freire's philosophy that reading the world precedes reading the word, and critically addressing the "impenetrable fog" of overly academic, exclusionary language. To materialize these linguistic concepts, a Natural Language Processing (NLP) tool was built in Python to mathematically measure text clarity.
+| 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
+| :--- | :--- | :--- |
+| Detect overly dense institutional or technical texts that hurt comprehension. | Apply **UNIVESP · LET110** textual clarity principles via Portuguese Flesch Readability formula. | Pure Python regex/syllable analyzer processing `amostra_academica.txt` deterministically. |
 
-<br/>
+## Problem &amp; Applied Theory
 
-## The Application
+> Grounded in **UNIVESP · LET110** (Reading and Text Production), this CLI measures whether documentation or public notices are accessible by computing **sentence length, syllable density, and the Portuguese Flesch Readability Index**.
 
-A Python CLI application designed as a Readability Auditor. The script reads raw unstructured `.txt` files and calculates their accessibility index using an adapted Portuguese Flesch Reading Ease Formula. It performs programmatic syntactic decoding by counting sentences, words, and syllables using Regular Expressions (Regex).
+## Architecture &amp; Tech X-Ray
 
-<br/>
+| Module | Responsibility | Key Symbols |
+| :--- | :--- | :--- |
+| `democratizer.py` | Syllable counter, Flesch index calculation, and score band classifier | `count_syllables, calculate_flesch_index, interpret_score, analyze_document` |
+| `amostra_academica.txt` | Sample Portuguese text evaluated by the analyzer | `Text input` |
 
-## Business Rules (Applied Logic)
+<details>
+<summary><strong>Tech X-Ray — Execution &amp; Component Flow (Mermaid)</strong></summary>
 
-1. **Zero-Dependency NLP:** The script eschews heavy libraries like NLTK or SpaCy in favor of Python's native `re` (Regex) module. It implements a custom mathematical heuristic to accurately identify and count continuous vowel groups to estimate syllable density.
-2. **Readability Mathematics:** Implements the algorithm: `248.835 - (1.015 x ASL) - (84.6 x ASW)`, directly correlating Average Sentence Length (ASL) and Average Syllables per Word (ASW) to calculate cognitive load.
-3. **Social Diagnosis:** Translates raw numerical data into actionable social diagnoses, immediately identifying whether a text democratizes knowledge or enforces exclusionary linguistic barriers.
+```mermaid
+flowchart LR
+    Txt[("amostra_academica.txt")] --> Parse["analyze_document()"]
+    Parse --> Syl["count_syllables()"]
+    Syl --> Calc["calculate_flesch_index()"]
+    Calc --> Band["interpret_score()"]
+```
 
-<br/>
+</details>
+
+## Operational Flow
+
+```mermaid
+flowchart TD
+    Load["Load UTF-8 Text"] --> Split["Extract words & sentences"]
+    Split --> Empty{"Words == 0?"}
+    Empty -- Yes --> Stop["Guard zero-division"]
+    Empty -- No --> Score["Compute Flesch PT & classify readability band"]
+```
+
+## Domain Contract &amp; Guardrails
+
+| Operation / Rule | Precondition | Effect | Guardrail |
+| :--- | :--- | :--- | :--- |
+| `count_syllables(word)` | Alpha token | Counts Portuguese vowel groups | Minimum floor of 1 syllable |
+| `calculate_flesch_index(...)` | Non-zero words & sentences | Returns Flesch PT score | Guards empty input cleanly |
+| `interpret_score(score)` | Numeric Flesch index | Maps score to readability tier | Covers Very Easy to Very Hard |
 
 ## How to Run (Local Deploy)
 
-1. Clone this repository.
-2. Open the terminal and navigate to the project directory.
-3. Execute the command: `python democratizer.py`
-4. The terminal will output the structural statistics (sentences, words, syllables) alongside the final readability score of the target document.
+```powershell
+python democratizer.py
+```
 
-<br/>
-<hr/>
-<br/>
+<details>
+<summary><strong>Verified Local Behavior</strong></summary>
+
+```text
+Evaluates amostra_academica.txt and prints word count, sentence count, syllables/word, and Flesch PT tier.
+```
+
+</details>
+
+> [!NOTE]
+> **Scope &amp; Evolution:** Built with Python `re` and `pathlib` only. Can be extended with CLI file-path arguments and JSON report export.
+
+<br/><hr/><br/>
 
 <div id="portuguese"></div>
 
-## Contexto do Estudo
+## Resumo de Engenharia
 
-> Projeto desenvolvido como base prática da disciplina de Leitura e Produção de Textos (LET110) da UNIVESP. O objetivo acadêmico foi analisar a função social da escrita, inspirando-se na filosofia de Paulo Freire (onde a leitura do mundo precede a leitura da palavra) e abordando criticamente o "nevoeiro impenetrável" da linguagem acadêmica excludente. Para materializar esses conceitos linguísticos, foi construída uma ferramenta de Processamento de Linguagem Natural (NLP) em Python para medir matematicamente a clareza textual.
+| 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
+| :--- | :--- | :--- |
+| Detectar textos técnicos ou institucionais densos que prejudicam a compreensão. | Aplicar princípios de clareza (**UNIVESP · LET110**) via índice Flesch adaptado ao português. | Analisador Python puro processando `amostra_academica.txt` de forma determinística. |
 
-<br/>
+## Problema Real e Base Teórica
 
-## A Aplicação
+> Baseado em **UNIVESP · LET110** (Leitura e Produção de Textos), este CLI avalia se documentações e comunicados estão acessíveis calculando **tamanho médio de frase, sílabas por palavra e Índice de Legibilidade Flesch adaptado ao português**.
 
-Um aplicativo CLI em Python projetado como um Auditor de Legibilidade. O script lê arquivos `.txt` não estruturados e calcula seu índice de acessibilidade usando uma adaptação da Fórmula de Facilidade de Leitura de Flesch para o português. Ele executa a decodificação sintática programática contando frases, palavras e sílabas usando Expressões Regulares (Regex).
+## Arquitetura &amp; Raio-X Técnico
 
-<br/>
+| Módulo | Responsabilidade | Símbolos Principais |
+| :--- | :--- | :--- |
+| `democratizer.py` | Contador silábico, cálculo Flesch e classificação de clareza | `count_syllables, calculate_flesch_index, interpret_score, analyze_document` |
+| `amostra_academica.txt` | Texto de amostra em português analisado pelo script | `Entrada de texto` |
 
-## Regras de Negócio (Lógica Aplicada)
+<details>
+<summary><strong>Raio-X Técnico — Fluxo de Execução e Componentes (Mermaid)</strong></summary>
 
-1. **NLP sem Dependências:** O script evita bibliotecas pesadas como NLTK ou SpaCy em favor do módulo nativo `re` (Regex) do Python. Ele implementa uma heurística matemática customizada para identificar e contar grupos vocálicos contínuos, estimando a densidade silábica.
-2. **Matemática da Legibilidade:** Implementa o algoritmo `248.835 - (1.015 x ASL) - (84.6 x ASW)`, correlacionando diretamente o Comprimento Médio da Frase (ASL) e a Média de Sílabas por Palavra (ASW) para calcular a carga cognitiva.
-3. **Diagnóstico Social:** Traduz dados numéricos brutos em diagnósticos sociais, identificando imediatamente se um texto democratiza o conhecimento ou impõe barreiras linguísticas excludentes.
+```mermaid
+flowchart LR
+    Txt[("amostra_academica.txt")] --> Parse["analyze_document()"]
+    Parse --> Syl["count_syllables()"]
+    Syl --> Calc["calculate_flesch_index()"]
+    Calc --> Band["interpret_score()"]
+```
 
-<br/>
+</details>
+
+## Fluxo Operacional
+
+```mermaid
+flowchart TD
+    Load["Carregar texto UTF-8"] --> Split["Extrair palavras e frases"]
+    Split --> Empty{"Palavras == 0?"}
+    Empty -- Sim --> Stop["Evitar divisão por zero"]
+    Empty -- Não --> Score["Calcular Flesch PT e classificar faixa"]
+```
+
+## Contrato de Domínio e Travas
+
+| Operação / Regra | Pré-condição | Efeito | Trava (`Guardrail`) |
+| :--- | :--- | :--- | :--- |
+| `count_syllables(word)` | Token alfabético | Conta grupos vocálicos em PT | Piso mínimo de 1 sílaba |
+| `calculate_flesch_index(...)` | Palavras e frases > 0 | Retorna índice Flesch PT | Protege contra entrada vazia |
+| `interpret_score(score)` | Índice numérico | Classifica nível de leitura | Cobre de Muito Fácil a Muito Difícil |
 
 ## Como Executar (Deploy Local)
 
-1. Faça o clone deste repositório.
-2. Abra o terminal e navegue até o diretório do projeto.
-3. Execute o comando: `python democratizer.py`
-4. O terminal exibirá as estatísticas estruturais (frases, palavras, sílabas) juntamente com a pontuação final de legibilidade do documento alvo.
+```powershell
+python democratizer.py
+```
+
+<details>
+<summary><strong>Comportamento Local Verificado</strong></summary>
+
+```text
+Analisa amostra_academica.txt e exibe contagem de palavras, frases, sílabas/palavra e faixa Flesch PT.
+```
+
+</details>
+
+> [!NOTE]
+> **Escopo e Evolução:** Construído apenas com `re` e `pathlib` nativos. Pode evoluir com argumento de arquivo via CLI e exportação JSON.
 
 <br/>
 
 <div align="center">
   <a href="https://github.com/JohnathanWellPer/univesp-tecnologia_da_informacao">
-    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return to Root" />
+    <img src="https://img.shields.io/badge/Return_to_UNIVESP_Root-D13239?style=for-the-badge&logo=github&logoColor=white" alt="Return_to_UNIVESP_Root" />
+  </a>
+  <a href="https://johnathanpereira.com.br/">
+    <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
 </div>
