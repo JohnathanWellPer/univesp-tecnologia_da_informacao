@@ -43,7 +43,7 @@
 | **LexiCore Dictionary** | Look up technical English terms, phonetics, and audio (`LET100`) | HTML5, CSS3, JS | Async `fetch()` REST API | [Open](./semestre_1/ingles_-equivalente_ao_sia001_ingles_academico-/semana_1/lexicore_dictionary) |
 
 > [!NOTE]
-> **Academic Progression:** Currently finishing semester 3 of 6 (`2025–2028`), expanding this repository incrementally as new disciplines unlock.
+> **Academic Progression:** Semesters 1–3 completed (`2025–2028`); currently on academic recess, advancing to the **4th Semester** in February 2027.
 
 <br/><hr/><br/>
 
@@ -70,7 +70,7 @@
 | **LexiCore Dictionary** | Consultar vocabulário técnico, fonética e áudio em inglês (`LET100`) | HTML5, CSS3, JS | API REST assíncrona | [Abrir](./semestre_1/ingles_-equivalente_ao_sia001_ingles_academico-/semana_1/lexicore_dictionary) |
 
 > [!NOTE]
-> **Progresso Acadêmico:** Concluindo o 3º semestre de 6 (`2025–2028`), expandindo o repositório gradualmente conforme o avanço das disciplinas.
+> **Progresso Acadêmico:** Semestres 1 a 3 concluídos (`2025–2028`); em recesso acadêmico, avançando para o **4º Semestre** em fevereiro de 2027.
 
 <br/>
 
@@ -89,6 +89,6 @@
     <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
   <a href="https://github.com/JohnathanWellPer/etec-desenvolvimento_de_sistemas">
-    <img src="https://img.shields.io/badge/ETEC_DS-D13239?style=for-the-badge&logo=github&logoColor=white" alt="ETEC DS" />
+    <img src="https://img.shields.io/badge/ETEC_Systems_Dev-0F766E?style=for-the-badge&logo=bookstack&logoColor=white" alt="ETEC Systems Dev" />
   </a>
 </div>
