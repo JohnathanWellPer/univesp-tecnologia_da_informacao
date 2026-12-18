@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,8 @@ from classifier import (  # noqa: E402
     DEFAULT_FORMULAS,
     build_truth_table,
     export_report,
+    format_markdown_report,
+    format_terminal_report,
     main as cli_main,
 )
 from logic_parser import Binary, Not, Var, evaluate, parse_formula  # noqa: E402
@@ -124,6 +127,38 @@ class TestTruthTableClassifier(unittest.TestCase):
             rc_err = cli_main(["--formula", "P ->"])
         self.assertEqual(rc_err, 1)
         self.assertIn("Invalid formula", err_buf.getvalue())
+
+    def test_readme_and_markdown_export_hygiene(self) -> None:
+        readme_text = (PROJECT_DIR / "README.md").read_text(encoding="utf-8")
+        self.assertNotRegex(readme_text, r"\$[^$\n]+\$")
+        for invisible in ("\u200b", "\u200c", "\u200d", "\ufeff"):
+            self.assertNotIn(invisible, readme_text)
+        self.assertNotRegex(readme_text, r"(?i)c:\\(?:users|johnathan_pereira)\\")
+        self.assertEqual(readme_text.count("<h1>Truth Table Classifier</h1>"), 1)
+
+        reports = [build_truth_table(f) for f in DEFAULT_FORMULAS]
+        md_report = format_markdown_report(reports)
+        self.assertNotRegex(md_report, r"\$[^$\n]+\$")
+        self.assertIn(r"`P \| !P`", md_report)
+        summary_rows = [
+            line for line in md_report.splitlines()
+            if line.startswith("| ") and ("TAUTOLOGY" in line or "CONTRADICTION" in line or "CONTINGENCY" in line)
+        ]
+        self.assertEqual(len(summary_rows), len(DEFAULT_FORMULAS))
+        for row in summary_rows:
+            unescaped_pipes = len(re.findall(r"(?<!\\)\|", row))
+            self.assertEqual(unescaped_pipes, 6)
+
+    def test_terminal_alignment_and_max_vars_guard(self) -> None:
+        with self.assertRaises(ValueError):
+            build_truth_table("P", max_vars=0)
+
+        rep = build_truth_table("auth & is_admin -> allow")
+        rendered = format_terminal_report([rep])
+        table_lines = [line for line in rendered.splitlines() if "||" in line]
+        self.assertEqual(len(table_lines), 9)
+        pipe_positions = {line.index("||") for line in table_lines}
+        self.assertEqual(len(pipe_positions), 1)
 
 
 if __name__ == "__main__":

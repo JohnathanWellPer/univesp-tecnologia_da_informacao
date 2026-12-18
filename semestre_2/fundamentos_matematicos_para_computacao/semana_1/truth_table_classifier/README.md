@@ -1,8 +1,8 @@
 <div align="center">
   <h1>Truth Table Classifier</h1>
   <p>
-    <em>Automated Propositional Logic Parser, $2^n$ Truth Table Generator &amp; Semantic Classifier — Applied Discrete Math (UNIVESP · COM150)</em><br>
-    <em>Parser de Lógica Proposicional, Gerador de Tabelas-Verdade $2^n$ e Classificador Semântico — Matemática Discreta Aplicada (UNIVESP · COM150)</em>
+    <em>Automated Propositional Logic Parser, 2<sup>n</sup> Truth Table Generator &amp; Semantic Classifier — Applied Discrete Math (UNIVESP · COM150)</em><br>
+    <em>Parser de Lógica Proposicional, Gerador de Tabelas-Verdade 2<sup>n</sup> e Classificador Semântico — Matemática Discreta Aplicada (UNIVESP · COM150)</em>
   </p>
   <p>
     <a href="https://docs.python.org/3/"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
@@ -25,18 +25,18 @@
 
 | 01 / Operational Problem | 02 / Applied Theory | 03 / Verification &amp; Craft |
 | :--- | :--- | :--- |
-| Eliminate manual truth-table errors in complex boolean conditions and verify whether expressions are always true, always false, or contingent. | Apply **UNIVESP · COM150** well-formed formulas (FBF), operator precedence (`NOT > AND > OR > IMPLIES > IFF`), and $2^n$ valuations. | Pure Python `stdlib` recursive-descent parser and CLI with `unittest` suite (5/5 passing) and `--json` / Markdown export. |
+| Eliminate manual truth-table errors in complex boolean conditions and verify whether expressions are always true, always false, or contingent. | Apply **UNIVESP · COM150** well-formed formulas (FBF), operator precedence (`NOT > AND > OR > IMPLIES > IFF`), and 2<sup>n</sup> valuations. | Pure Python `stdlib` recursive-descent parser and CLI with `unittest` suite (7/7 passing) and `--json` / Markdown export. |
 
 ## Problem &amp; Applied Theory
 
-> Translating **UNIVESP · COM150** (Mathematical Foundations for Computing) into deterministic software engineering, Truth Table Classifier parses propositional formulas into an AST, evaluates all $2^n$ boolean combinations, and classifies each expression as `TAUTOLOGY`, `CONTRADICTION`, or `CONTINGENCY`.
+> Translating **UNIVESP · COM150** (Mathematical Foundations for Computing) into deterministic software engineering, Truth Table Classifier parses propositional formulas into an AST, evaluates all 2<sup>n</sup> boolean combinations, and classifies each expression as `TAUTOLOGY`, `CONTRADICTION`, or `CONTINGENCY`.
 
 ## Architecture &amp; Tech X-Ray
 
 | Module | Responsibility | Key Symbols |
 | :--- | :--- | :--- |
 | `logic_parser.py` | Tokenizer, recursive-descent FBF parser, AST nodes, and boolean evaluator | `tokenize, parse_formula, extract_variables, evaluate` |
-| `classifier.py` | $2^n$ valuation generator, semantic classifier, and Terminal/JSON/Markdown CLI | `build_truth_table, export_report, main` |
+| `classifier.py` | 2<sup>n</sup> valuation generator, semantic classifier, and Terminal/JSON/Markdown CLI | `build_truth_table, export_report, main` |
 | `tests/test_classifier.py` | Unit tests covering precedence, right-associative `->`, Unicode/keywords, invalid FBFs, and exports | `TestTruthTableClassifier` |
 
 <details>
@@ -71,7 +71,7 @@ flowchart TD
 | Operation / Rule | Precondition | Effect | Guardrail |
 | :--- | :--- | :--- | :--- |
 | `parse_formula(formula)` | Well-formed formula (ASCII, Unicode, or keywords) | Builds AST respecting `NOT > AND > OR > IMPLIES > IFF` | Rejects empty strings, unbalanced parentheses, and unknown tokens |
-| `build_truth_table(formula, max_vars=10)` | Valid AST with $n \le 10$ variables | Evaluates $2^n$ rows (`True` first) and classifies | Guards against combinatorial explosion (`max_vars`) |
+| `build_truth_table(formula, max_vars=10)` | Valid AST with n ≤ 10 variables | Evaluates 2<sup>n</sup> rows (`True` first) and classifies | Guards against combinatorial explosion (`max_vars`) |
 | `export_report(reports, path, fmt)` | `.md` or `.json` destination | Writes report via `with open(..., encoding="utf-8", newline="\n")` | Guarantees UTF-8 encoding and LF endings |
 
 ## How to Run (Local Deploy)
@@ -105,7 +105,7 @@ Formulas evaluated: 5
 </details>
 
 > [!NOTE]
-> **Scope &amp; Evolution:** Pure Python `stdlib` (`5/5` `unittest` passing). Natural next step is adding equivalence comparison and formal inference-rule verification on top of this AST engine.
+> **Scope &amp; Evolution:** Pure Python `stdlib` (`7/7` `unittest` passing). Natural next step is adding equivalence comparison and formal inference-rule verification on top of this AST engine.
 
 <br/><hr/><br/>
 
@@ -115,18 +115,18 @@ Formulas evaluated: 5
 
 | 01 / Dor Operacional | 02 / Teoria Aplicada | 03 / Verificação e Qualidade |
 | :--- | :--- | :--- |
-| Eliminar erros manuais em tabelas-verdade e validar se expressões booleanas são sempre verdadeiras, sempre falsas ou contingentes. | Aplicar fórmulas bem-formadas (FBF), precedência (`NOT > AND > OR > IMPLIES > IFF`) e tabelas $2^n$ (**UNIVESP · COM150**). | Parser descendente recursivo e CLI em Python puro (`stdlib`) com `unittest` (5/5 passando) e exportação `--json` / Markdown. |
+| Eliminar erros manuais em tabelas-verdade e validar se expressões booleanas são sempre verdadeiras, sempre falsas ou contingentes. | Aplicar fórmulas bem-formadas (FBF), precedência (`NOT > AND > OR > IMPLIES > IFF`) e tabelas 2<sup>n</sup> (**UNIVESP · COM150**). | Parser descendente recursivo e CLI em Python puro (`stdlib`) com `unittest` (7/7 passando) e exportação `--json` / Markdown. |
 
 ## Problema Real e Base Teórica
 
-> Traduzindo **UNIVESP · COM150** (Fundamentos Matemáticos para Computação) para engenharia de software determinística, o Truth Table Classifier converte fórmulas proposicionais em AST, avalia todas as $2^n$ combinações booleanas e classifica cada expressão em `TAUTOLOGY`, `CONTRADICTION` ou `CONTINGENCY`.
+> Traduzindo **UNIVESP · COM150** (Fundamentos Matemáticos para Computação) para engenharia de software determinística, o Truth Table Classifier converte fórmulas proposicionais em AST, avalia todas as 2<sup>n</sup> combinações booleanas e classifica cada expressão em `TAUTOLOGY`, `CONTRADICTION` ou `CONTINGENCY`.
 
 ## Arquitetura &amp; Raio-X Técnico
 
 | Módulo | Responsabilidade | Símbolos Principais |
 | :--- | :--- | :--- |
 | `logic_parser.py` | Tokenizador, parser descendente recursivo de FBF, nós AST e avaliador booleano | `tokenize, parse_formula, extract_variables, evaluate` |
-| `classifier.py` | Gerador de valorações $2^n$, classificador semântico e CLI Terminal/JSON/Markdown | `build_truth_table, export_report, main` |
+| `classifier.py` | Gerador de valorações 2<sup>n</sup>, classificador semântico e CLI Terminal/JSON/Markdown | `build_truth_table, export_report, main` |
 | `tests/test_classifier.py` | Testes unitários cobrindo precedência, `->` associativo à direita, Unicode/palavras-chave, FBFs inválidas e exportação | `TestTruthTableClassifier` |
 
 <details>
@@ -161,7 +161,7 @@ flowchart TD
 | Operação / Regra | Pré-condição | Efeito | Guardrail |
 | :--- | :--- | :--- | :--- |
 | `parse_formula(formula)` | Fórmula bem-formada (ASCII, Unicode ou palavras-chave) | Monta AST respeitando `NOT > AND > OR > IMPLIES > IFF` | Rejeita strings vazias, parênteses desbalanceados e tokens inválidos |
-| `build_truth_table(formula, max_vars=10)` | AST válida com $n \le 10$ variáveis | Avalia $2^n$ linhas (`V` primeiro) e classifica | Protege contra explosão combinatória (`max_vars`) |
+| `build_truth_table(formula, max_vars=10)` | AST válida com n ≤ 10 variáveis | Avalia 2<sup>n</sup> linhas (`V` primeiro) e classifica | Protege contra explosão combinatória (`max_vars`) |
 | `export_report(reports, path, fmt)` | Destino `.md` ou `.json` | Grava relatório via `with open(..., encoding="utf-8", newline="\n")` | Garante codificação UTF-8 e quebras de linha LF |
 
 ## Como Executar (Deploy Local)
@@ -195,7 +195,7 @@ Formulas evaluated: 5
 </details>
 
 > [!NOTE]
-> **Escopo e Evolução:** Utilitário em Python puro (`stdlib`) com `5/5` testes `unittest` passando. A evolução natural é adicionar comparação de equivalências e validação de regras de inferência sobre esta mesma AST.
+> **Escopo e Evolução:** Utilitário em Python puro (`stdlib`) com `7/7` testes `unittest` passando. A evolução natural é adicionar comparação de equivalências e validação de regras de inferência sobre esta mesma AST.
 
 <br/>
 

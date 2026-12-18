@@ -47,6 +47,8 @@ class TruthTableReport:
 
 def build_truth_table(formula: str, *, max_vars: int = 10) -> TruthTableReport:
     """Generate all 2^n valuations for a valid FBF and classify it."""
+    if max_vars < 1:
+        raise ValueError("max_vars must be at least 1.")
     ast = parse_formula(formula)
     variables = extract_variables(ast)
     if len(variables) > max_vars:
@@ -102,7 +104,9 @@ def format_terminal_report(reports: list[TruthTableReport]) -> str:
         lines.append(header)
         lines.append("  " + "-" * (len(header) - 2))
         for row in rep.rows:
-            vals = " | ".join(_bool_label(row.valuation[v]) for v in rep.variables)
+            vals = " | ".join(
+                _bool_label(row.valuation[v]).ljust(len(v)) for v in rep.variables
+            )
             lines.append(f"  {vals} || {_bool_label(row.result)}")
         lines.append("")
     return "\n".join(lines).rstrip()
@@ -115,13 +119,14 @@ def format_markdown_report(reports: list[TruthTableReport]) -> str:
         "",
         f"- **Formulas evaluated:** `{len(reports)}`",
         "",
-        "| Formula | Variables | Rows ($2^n$) | V / F | Classification |",
+        "| Formula | Variables | Rows (2<sup>n</sup>) | V / F | Classification |",
         "| :--- | :--- | :---: | :---: | :---: |",
     ]
     for rep in reports:
         vars_str = ", ".join(f"`{v}`" for v in rep.variables)
+        escaped_formula = rep.formula.replace("|", r"\|")
         lines.append(
-            f"| `{rep.formula}` | {vars_str} | `{rep.row_count}` | `{rep.true_count} / {rep.false_count}` | **{rep.classification}** |"
+            f"| `{escaped_formula}` | {vars_str} | `{rep.row_count}` | `{rep.true_count} / {rep.false_count}` | **{rep.classification}** |"
         )
     lines.append("")
     for rep in reports:
