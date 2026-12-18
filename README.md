@@ -75,10 +75,20 @@
 <br/>
 
 <div align="center">
+  <img src="https://github-readme-stats-mu-two-29.vercel.app/api?username=JohnathanWellPer&show_icons=true&hide_border=true&title_color=00ff66&icon_color=00ff66&bg_color=070d26&text_color=f8fafc" alt="GitHub Stats" />
+  <img src="https://github-readme-stats-mu-two-29.vercel.app/api/top-langs/?username=JohnathanWellPer&layout=compact&hide_border=true&title_color=00ff66&bg_color=070d26&text_color=f8fafc" alt="Top Languages" />
+</div>
+
+<br/>
+
+<div align="center">
   <a href="https://github.com/JohnathanWellPer">
     <img src="https://img.shields.io/badge/Return_to_GitHub_Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="Return to Profile" />
   </a>
   <a href="https://johnathanpereira.com.br/">
     <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
+  </a>
+  <a href="https://github.com/JohnathanWellPer/etec-desenvolvimento_de_sistemas">
+    <img src="https://img.shields.io/badge/ETEC_DS-D13239?style=for-the-badge&logo=github&logoColor=white" alt="ETEC DS" />
   </a>
 </div>
