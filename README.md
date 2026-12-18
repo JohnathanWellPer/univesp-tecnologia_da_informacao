@@ -89,6 +89,6 @@
     <img src="https://img.shields.io/badge/Official_Portfolio-0044FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Portfolio" />
   </a>
   <a href="https://github.com/JohnathanWellPer/etec-desenvolvimento_de_sistemas">
-    <img src="https://img.shields.io/badge/Systems_Development_(ETEC)-B20000?style=for-the-badge&logo=gnubash&logoColor=white" alt="Systems Development (ETEC)" />
+    <img src="https://img.shields.io/badge/Systems_Development_(ETEC)-B20000?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Systems Development (ETEC)" />
   </a>
 </div>
